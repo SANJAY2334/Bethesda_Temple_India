@@ -292,7 +292,7 @@ export function Navbar() {
               to="/donations"
               className="btn-primary hidden text-sm md:inline-flex"
             >
-              Give
+              Sow Seed
             </Link>
             <button
               type="button"
@@ -333,7 +333,7 @@ export function Navbar() {
                       onClick={() => setMobileOpen(false)}
                       className="btn-primary mt-2 w-full justify-center"
                     >
-                      Give
+                      Sow Seed
                     </Link>
                   </li>
                 </ul>
