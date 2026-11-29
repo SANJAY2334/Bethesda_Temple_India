@@ -77,7 +77,7 @@ export default function Contact() {
       >
         Ataide Plaza, 3rd Floor,
         <br />
-        Below Union Bank of India ATM,
+        Above Union Bank of India ATM,
         <br />
         Shahu Nagar, Bauxite Road,
         <br />

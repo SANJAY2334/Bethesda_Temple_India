@@ -1,11 +1,10 @@
 import {
-HeartHandshake,
-Mic2,
-Music2,
-Sparkles,
-UsersRound,
-BookOpen,
-UserRound,
+  HeartHandshake,
+  Mic2,
+  Sparkles,
+  UsersRound,
+  BookOpen,
+  UserRound,
 } from 'lucide-react'
 import { images } from './images.js'
 

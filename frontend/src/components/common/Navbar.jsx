@@ -49,7 +49,7 @@ const groups = [
     to: '/prayer-requests',
     items: [
       ['Prayer Requests', '/prayer-requests'],
-      ['Volunteer', '/volunteer'],
+      ['Volunteer Registration', '/volunteer'],
       ['Donations', '/donations'],
     ],
   },
@@ -241,7 +241,16 @@ function MobileNavItem({ group, onNavigate }) {
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [prevLocation, setPrevLocation] = useState('')
   const location = useLocation()
+
+  const currentLocationKey = location.pathname + location.hash
+  if (prevLocation !== currentLocationKey) {
+    setPrevLocation(currentLocationKey)
+    if (mobileOpen) {
+      setMobileOpen(false)
+    }
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16)
@@ -249,11 +258,6 @@ export function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
-
-  // Close mobile nav on route change (pathname or hash)
-  useEffect(() => {
-    setMobileOpen(false)
-  }, [location.pathname, location.hash])
 
   return (
     <>

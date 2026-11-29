@@ -27,7 +27,21 @@ function Modal({ title, fields, initial = {}, onClose, onSave, saving, saveError
   const [form, setForm] = useState(() => {
     const defaults = {}
     fields.forEach((field) => {
-      defaults[field.name] = initial[field.name] ?? ''
+      let val = initial[field.name] ?? ''
+      if (field.type === 'datetime-local' && val) {
+        try {
+          val = new Date(val).toISOString().slice(0, 16)
+        } catch {
+          // ignore parsing error
+        }
+      } else if (field.type === 'date' && val) {
+        try {
+          val = new Date(val).toISOString().slice(0, 10)
+        } catch {
+          // ignore parsing error
+        }
+      }
+      defaults[field.name] = val
     })
     return defaults
   })
@@ -168,7 +182,7 @@ export function AdminCrudPage({
   const { data: rows, loading, error: fetchError, refetch } = useApi(stableFetch)
 
   const createMutation = useMutation(createFn || (() => Promise.resolve()))
-  const updateMutation = useMutation((args) => updateFn(args.id, args.data))
+  const updateMutation = useMutation((args) => (updateFn ? updateFn(args.id, args.data) : Promise.resolve()))
   const deleteMutation = useMutation(deleteFn || (() => Promise.resolve()))
 
   const [search, setSearch] = useState('')
@@ -309,9 +323,31 @@ export function AdminCrudPage({
                         )
                       })}
                       <td className="px-4 py-4">
-                        <span className="rounded-full bg-[#bfddf0]/60 px-3 py-1 text-sm font-semibold">
-                          {row.status || 'Active'}
-                        </span>
+                        {row.published !== undefined ? (
+                          <span
+                            className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                              row.published
+                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                : 'bg-amber-50 text-amber-700 border border-amber-200'
+                            }`}
+                          >
+                            {row.published ? 'Published' : 'Draft'}
+                          </span>
+                        ) : (
+                          <span
+                            className={`rounded-full px-3 py-1 text-xs font-semibold capitalize ${
+                              String(row.status).toLowerCase() === 'paid' ||
+                              String(row.status).toLowerCase() === 'approved'
+                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                : String(row.status).toLowerCase() === 'rejected' ||
+                                  String(row.status).toLowerCase() === 'failed'
+                                ? 'bg-red-50 text-red-700 border border-red-200'
+                                : 'bg-amber-50 text-amber-700 border border-amber-200'
+                            }`}
+                          >
+                            {row.status || 'Active'}
+                          </span>
+                        )}
                       </td>
                       {!readOnly && (
                         <td className="rounded-r-2xl px-4 py-4">

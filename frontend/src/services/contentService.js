@@ -174,20 +174,62 @@ export const contentService = {
   donations: () => api.get('/donations').then((res) => res.data),
   saveHomepage: (data) => api.put('/homepage', homepagePayload(data)).then((res) => normalizeHomepage(res.data)),
 
+  // Volunteer Ministry
+  uploadVolunteerPhoto: (file) => {
+    const formData = new FormData()
+    formData.append('image', file)
+    return api
+      .post('/volunteers/upload-photo', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      })
+      .then((res) => res.data)
+  },
+  applyVolunteer: (data) => api.post('/volunteers', data).then((res) => res.data),
+  adminVolunteers: () => api.get('/volunteers').then((res) => res.data?.data || res.data || []),
+  updateVolunteerStatus: (id, status) =>
+    api.put(`/volunteers/${id}/status`, { status }).then((res) => res.data),
+  deleteVolunteer: (id) => api.delete(`/volunteers/${id}`).then((res) => res.data),
+
+  // Livestream
+  livestream: () => api.get('/livestream').then((res) => res.data),
+  saveLivestream: (data) => api.post('/livestream', data).then((res) => res.data),
+
+  // Donations
+  updateDonationStatus: (id, data) =>
+    api.put(`/donations/${id}/status`, data).then((res) => res.data),
+
   stats: () =>
-    Promise.all([
-      api.get('/sermons/admin').then((r) => r.data.length),
-      api.get('/events/admin').then((r) => r.data.length),
-      api.get('/gallery/admin').then((r) => r.data.length),
-      api.get('/prayer-requests').then((r) => r.data.length),
-      api.get('/testimonials/admin').then((r) => r.data.length),
-      api.get('/donations').then((r) => r.data.length),
-    ]).then(([sermons, events, gallery, prayers, testimonials, donations]) => ({
-      sermons,
-      events,
-      gallery,
-      prayers,
-      testimonials,
-      donations,
-    })),
+    api
+      .get('/stats')
+      .then((res) => res.data)
+      .catch((err) => {
+        if (err?.response?.status === 401 || err?.response?.status === 403) {
+          return {
+            sermons: 0,
+            events: 0,
+            gallery: 0,
+            prayers: 0,
+            testimonials: 0,
+            donations: 0,
+            volunteers: 0,
+          }
+        }
+        return Promise.all([
+          api.get('/sermons/admin').then((r) => r.data?.length || 0).catch(() => 0),
+          api.get('/events/admin').then((r) => r.data?.length || 0).catch(() => 0),
+          api.get('/gallery/admin').then((r) => r.data?.length || 0).catch(() => 0),
+          api.get('/prayer-requests').then((r) => r.data?.length || 0).catch(() => 0),
+          api.get('/testimonials/admin').then((r) => r.data?.length || 0).catch(() => 0),
+          api.get('/donations').then((r) => r.data?.length || 0).catch(() => 0),
+          api.get('/volunteers').then((r) => (r.data?.data || r.data || []).length || 0).catch(() => 0),
+        ]).then(([sermons, events, gallery, prayers, testimonials, donations, volunteers]) => ({
+          sermons,
+          events,
+          gallery,
+          prayers,
+          testimonials,
+          donations,
+          volunteers,
+        }))
+      }),
 }

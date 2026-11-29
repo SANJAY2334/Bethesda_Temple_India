@@ -16,8 +16,16 @@ export const authLimiter = rateLimit({
 
 export const donationLimiter = rateLimit({
   windowMs: 60 * 60 * 1000,
-  limit: 5,
+  limit: 15,
   message: 'Too many donation attempts from this IP. Please try again later.',
+  standardHeaders: true,
+  legacyHeaders: false,
+})
+
+export const contactLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  message: 'Too many messages submitted. Please try again later.',
   standardHeaders: true,
   legacyHeaders: false,
 })

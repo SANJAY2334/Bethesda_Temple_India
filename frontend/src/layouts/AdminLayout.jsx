@@ -9,6 +9,7 @@ import {
   Quote,
   Settings,
   Radio,
+  Users,
 } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 
@@ -20,6 +21,7 @@ const adminLinks = [
   ['Testimonials', '/admin/testimonials', Quote],
   ['Donations', '/admin/donations', HeartHandshake],
   ['Prayer Requests', '/admin/prayer-requests', HeartHandshake],
+  ['Volunteers', '/admin/volunteers', Users],
   ['Livestream', '/admin/livestream', Radio],
   ['Homepage', '/admin/homepage', Settings],
 ]

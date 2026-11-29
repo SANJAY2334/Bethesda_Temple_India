@@ -18,9 +18,6 @@ import { images } from '@/utils/images'
 
 export default function Sermons() {
   const { data: sermons, loading, error } = useApi(contentService.sermons)
-  console.log("SERMONS RAW:", sermons)
-console.log("TYPE:", typeof sermons)
-console.log("IS ARRAY:", Array.isArray(sermons))
 
   return (
     <PageTransition>
@@ -58,7 +55,7 @@ console.log("IS ARRAY:", Array.isArray(sermons))
                 
 <li key={sermon._id}>
                   <ContentCard
-                    image={images.prayer}
+                    image={sermon.thumbnailUrl || images.prayer}
                     imageAlt={`${sermon.title} — sermon by ${sermon.speaker}`}
                     title={sermon.title}
                     meta={`${sermon.speaker} · ${sermon.passage}`}

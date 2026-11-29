@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://example.com/</loc></url>
-  <url><loc>https://example.com/about</loc></url>
-  <url><loc>https://example.com/ministries</loc></url>
-  <url><loc>https://example.com/sermons</loc></url>
-  <url><loc>https://example.com/events</loc></url>
-  <url><loc>https://example.com/gallery</loc></url>
-  <url><loc>https://example.com/donations</loc></url>
-  <url><loc>https://example.com/prayer-requests</loc></url>
-  <url><loc>https://example.com/contact</loc></url>
-  <url><loc>https://example.com/livestream</loc></url>
+  <url><loc>https://bethesdatemple.org/</loc></url>
+  <url><loc>https://bethesdatemple.org/about</loc></url>
+  <url><loc>https://bethesdatemple.org/ministries</loc></url>
+  <url><loc>https://bethesdatemple.org/sermons</loc></url>
+  <url><loc>https://bethesdatemple.org/events</loc></url>
+  <url><loc>https://bethesdatemple.org/gallery</loc></url>
+  <url><loc>https://bethesdatemple.org/donations</loc></url>
+  <url><loc>https://bethesdatemple.org/prayer-requests</loc></url>
+  <url><loc>https://bethesdatemple.org/volunteer</loc></url>
+  <url><loc>https://bethesdatemple.org/contact</loc></url>
+  <url><loc>https://bethesdatemple.org/livestream</loc></url>
 </urlset>

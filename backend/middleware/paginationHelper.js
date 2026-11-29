@@ -1,15 +1,14 @@
+import mongoose from 'mongoose'
 import asyncHandler from 'express-async-handler'
 
 // Pagination middleware helper for list endpoints
 // Uses cursor-based pagination (more scalable than offset-based)
 
 export const paginate = (defaultLimit = 20, maxLimit = 100) =>
-  asyncHandler(async (req, res, next) => {
-    // Extract pagination parameters
-    const limit = Math.min(parseInt(req.query.limit) || defaultLimit, maxLimit)
+  asyncHandler(async (req, _res, next) => {
+    const limit = Math.min(parseInt(req.query.limit, 10) || defaultLimit, maxLimit)
     const cursor = req.query.cursor || null
 
-    // Store pagination config on request for controller to use
     req.pagination = {
       limit,
       cursor,
@@ -23,11 +22,14 @@ export const paginate = (defaultLimit = 20, maxLimit = 100) =>
 // Helper to apply cursor filtering to query
 export function applyCursorFilter(query, cursor, sortField = '_id') {
   if (cursor) {
-    // Decode base64 cursor
     try {
       const decodedCursor = Buffer.from(cursor, 'base64').toString('utf-8')
-      query[sortField] = { $gt: decodedCursor }
-    } catch (error) {
+      if (mongoose.Types.ObjectId.isValid(decodedCursor)) {
+        query[sortField] = { $lt: new mongoose.Types.ObjectId(decodedCursor) }
+      } else {
+        query[sortField] = { $lt: decodedCursor }
+      }
+    } catch {
       // Invalid cursor, ignore and start from beginning
     }
   }
@@ -36,7 +38,7 @@ export function applyCursorFilter(query, cursor, sortField = '_id') {
 
 // Helper to generate next cursor from result set
 export function generateNextCursor(items, sortField = '_id') {
-  if (items.length === 0) return null
+  if (!items || items.length === 0) return null
   const lastItem = items[items.length - 1]
   return Buffer.from(String(lastItem[sortField])).toString('base64')
 }

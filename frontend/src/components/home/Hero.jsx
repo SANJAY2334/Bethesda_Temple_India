@@ -13,6 +13,8 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowRight, CalendarDays, Play } from 'lucide-react'
 import { images } from '@/utils/images'
+import { useApi } from '@/hooks/useApi'
+import { contentService } from '@/services/contentService'
 
 const serviceTimes = [
 {
@@ -31,12 +33,21 @@ times: ['6:30 PM - 8:00 PM'],
 
 
 export function Hero() {
+  const { data: homepage } = useApi(contentService.homepage)
+
+  const eyebrow = homepage?.hero?.eyebrow || 'Welcome — Bethesda Temple'
+  const headline = homepage?.hero?.headline || 'A home for worship, rest, and belonging.'
+  const copy =
+    homepage?.hero?.copy ||
+    'A peaceful, Christ-centered community learning to carry His warmth into everyday life — everyone is welcome here.'
+  const heroImage = homepage?.media?.heroFallbackImage || images.worshipHall
+
   return (
     <section className="relative min-h-screen overflow-hidden pt-24 md:pt-28" aria-label="Welcome to Bethesda Temple">
       {/* Background image */}
       <div className="absolute inset-0" aria-hidden="true">
         <img
-          src={images.worshipHall}
+          src={heroImage}
           alt=""
           fetchPriority="high"
           loading="eager"
@@ -61,7 +72,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
           >
-            Welcome — Bethesda Temple
+            {eyebrow}
           </motion.p>
           <motion.h1
             className="font-display text-balance text-4xl font-semibold leading-[1.08] text-[var(--color-ink)] sm:text-5xl md:text-6xl lg:text-7xl"
@@ -69,7 +80,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           >
-            A home for worship, rest, and belonging.
+            {headline}
           </motion.h1>
           <motion.p
             className="mt-5 max-w-xl text-lg leading-8 text-[var(--color-ink-muted)]"
@@ -77,8 +88,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.18, duration: 0.4 }}
           >
-            A peaceful, Christ-centered community learning to carry His warmth into everyday life
-            — everyone is welcome here.
+            {copy}
           </motion.p>
           <motion.div
             className="mt-8 flex flex-wrap gap-4"
@@ -87,10 +97,10 @@ export function Hero() {
             transition={{ delay: 0.28, duration: 0.4 }}
           >
             <Link to="/contact" className="btn-primary">
-              Plan Your Visit <ArrowRight size={17} aria-hidden="true" />
+              {homepage?.hero?.primaryCta || 'Plan Your Visit'} <ArrowRight size={17} aria-hidden="true" />
             </Link>
             <Link to="/livestream" className="btn-outline">
-              <Play size={17} aria-hidden="true" /> Watch Live
+              <Play size={17} aria-hidden="true" /> {homepage?.hero?.secondaryCta || 'Watch Live'}
             </Link>
           </motion.div>
         </div>

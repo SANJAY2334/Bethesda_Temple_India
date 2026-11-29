@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 
-function getParts(target) {
-  const diff = Math.max(new Date(target).getTime() - Date.now(), 0)
+function getParts(target, currentTimestamp) {
+  if (!target) return { days: 0, hours: 0, mins: 0 }
+  const targetTime = new Date(target).getTime()
+  if (isNaN(targetTime)) return { days: 0, hours: 0, mins: 0 }
+  const diff = Math.max(targetTime - currentTimestamp, 0)
   return {
     days: Math.floor(diff / 86400000),
     hours: Math.floor((diff / 3600000) % 24),
@@ -10,13 +13,15 @@ function getParts(target) {
 }
 
 export function EventCountdown({ date }) {
-  const [parts, setParts] = useState(() => getParts(date))
-  const items = useMemo(() => Object.entries(parts), [parts])
+  const [now, setNow] = useState(() => Date.now())
 
   useEffect(() => {
-    const timer = window.setInterval(() => setParts(getParts(date)), 60000)
+    const timer = window.setInterval(() => setNow(Date.now()), 60000)
     return () => window.clearInterval(timer)
-  }, [date])
+  }, [])
+
+  const parts = useMemo(() => getParts(date, now), [date, now])
+  const items = useMemo(() => Object.entries(parts), [parts])
 
   return (
     <div className="mt-5 grid grid-cols-3 gap-2">

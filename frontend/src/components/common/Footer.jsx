@@ -8,7 +8,7 @@
 import { Link } from 'react-router-dom'
 import { Mail, MapPin, Phone } from 'lucide-react'
 
-const quickLinks = ['Sermons', 'Events', 'Prayer Requests', 'Donations', 'Contact']
+const quickLinks = ['Sermons', 'Events', 'Prayer Requests', 'Volunteer', 'Donations', 'Contact']
 
 export function Footer() {
   return (
@@ -67,15 +67,14 @@ export function Footer() {
 </p>
             <p className="flex gap-3">
               <Phone size={17} className="mt-0.5 shrink-0" aria-hidden="true" />
-              <a href="tel:+919876543210" className="hover:text-white">
-+91 73492 31349</a>
+              <a href="tel:+917349231349" className="hover:text-white">
+                +91 73492 31349
+              </a>
             </p>
             <p className="flex gap-3">
               <Mail size={17} className="mt-0.5 shrink-0" aria-hidden="true" />
-              <a href="mailto:bethesdatempleministries7@gmail.com
-" className="hover:text-white">
+              <a href="mailto:bethesdatempleministries7@gmail.com" className="hover:text-white">
                 bethesdatempleministries7@gmail.com
-
               </a>
             </p>
           </address>

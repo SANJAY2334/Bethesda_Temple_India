@@ -91,6 +91,7 @@ app.use(
     allowedHeaders: [
       'Content-Type',
       'Authorization',
+      'X-CSRF-Token',
     ],
 
     maxAge: 86400,
@@ -120,6 +121,17 @@ app.get('/', (_req, res) => {
 // ---------------- Health ----------------
 app.get('/api/health', async (_req, res) => {
   try {
+    const isReady = mongoose.connection?.readyState === 1
+    if (!isReady) {
+      return res.status(503).json({
+        ok: false,
+        service: 'Bethesda Temple API',
+        database: 'disconnected',
+        readyState: mongoose.connection?.readyState ?? 0,
+        timestamp: new Date().toISOString(),
+      })
+    }
+
     await mongoose.connection.db.admin().ping()
 
     res.status(200).json({

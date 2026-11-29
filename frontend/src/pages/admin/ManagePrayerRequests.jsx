@@ -16,19 +16,35 @@ const columns = [
       ),
   },
   {
+    label: 'Status',
+    key: 'status',
+    render: (v) => (
+      <span className="rounded-full bg-[#bfddf0]/60 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#18324a]">
+        {v || 'new'}
+      </span>
+    ),
+  },
+  {
     label: 'Submitted',
     key: 'createdAt',
     render: (v) => (v ? new Date(v).toLocaleDateString() : '-'),
   },
 ]
 
+const fields = [
+  { name: 'status', label: 'Prayer Status (new, praying, follow-up, closed)' },
+  { name: 'notes', label: 'Pastoral Care Notes', type: 'textarea' },
+]
+
 export default function ManagePrayerRequests() {
   return (
     <AdminCrudPage
       title="Manage Prayer Requests"
-      description="Review, track, and respond to pastoral prayer requests submitted by the congregation."
+      description="Review, track, and update pastoral care notes for congregation prayer requests."
       columns={columns}
+      fields={fields}
       fetchFn={contentService.prayerRequests}
+      updateFn={contentService.updatePrayerRequest}
       deleteFn={contentService.deletePrayerRequest}
       labelKey="name"
       readOnly={false}

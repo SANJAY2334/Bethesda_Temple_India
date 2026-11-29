@@ -1,9 +1,5 @@
-// WHY CHANGED:
-// BEFORE: Manual scope/useReveal pattern (duplicated across every page).
-// BEFORE: ContentCard images without alt text.
-// AFTER: RevealPage wraps the page.
-// AFTER: Ministry cards include ministry icon + better visual hierarchy.
-
+import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import { ContentCard } from '@/components/ui/ContentCard'
 import { CTA } from '@/components/ui/CTA'
 import { PageTransition } from '@/components/common/PageTransition'
@@ -13,15 +9,29 @@ import { RevealPage } from '@/components/ui/shared'
 import { ministries } from '@/utils/content'
 import { images } from '@/utils/images'
 
-const anchors = ['youth', 'worship', 'children', 'outreach']
+const anchors = ['youth', 'village-outreach', 'sunday-school', 'men-women']
 
 export default function Ministries() {
+  const location = useLocation()
+
+  useEffect(() => {
+    if (location.hash) {
+      const id = location.hash.replace('#', '')
+      const el = document.getElementById(id)
+      if (el) {
+        setTimeout(() => {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }, 150)
+      }
+    }
+  }, [location.hash])
+
   return (
     <PageTransition>
       <SEO
         title="Ministries"
         path="/ministries"
-        description="Explore youth, worship, children, and outreach ministries at Bethesda Temple."
+        description="Explore youth, village outreach, Sunday school, and men's & women's ministries at Bethesda Temple."
       />
       <RevealPage>
         <SectionHero
@@ -50,7 +60,7 @@ export default function Ministries() {
           eyebrow="Get involved"
           title="Find your next step."
           copy="Serve with a team, join a group, or let us help you discern where your gifts can bless others."
-          action="Volunteer"
+          action="Volunteers"
           to="/volunteer"
         />
       </RevealPage>

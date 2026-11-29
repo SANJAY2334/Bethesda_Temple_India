@@ -1,10 +1,12 @@
-import { Copy, HeartHandshake, Shield } from 'lucide-react'
+import { useState } from 'react'
+import { Copy, HeartHandshake, Shield, CheckCircle2, Loader2, Check } from 'lucide-react'
 import { PageTransition } from '@/components/common/PageTransition'
 import { SectionHero } from '@/components/ui/SectionHero'
 import { SEO } from '@/components/common/SEO'
 import { RevealPage } from '@/components/ui/shared'
 import { images } from '@/utils/images'
 import donationQR from '@/assets/images/donation-qr.jpeg'
+import { contentService } from '@/services/contentService'
 
 const UPI_ID = 'paulhiremath-3@okhdfcbank'
 
@@ -18,12 +20,57 @@ const offeringTypes = [
 ]
 
 export default function Donations() {
+  const [copied, setCopied] = useState(false)
+  const [formData, setFormData] = useState({
+    donorName: '',
+    donorEmail: '',
+    amount: '',
+    purpose: offeringTypes[0],
+    transactionRef: '',
+  })
+  const [submitting, setSubmitting] = useState(false)
+  const [recordSuccess, setRecordSuccess] = useState(false)
+  const [submitError, setSubmitError] = useState('')
+
   const copyUPI = async () => {
     try {
       await navigator.clipboard.writeText(UPI_ID)
-      alert('UPI ID copied successfully')
-    } catch (error) {
-      alert('Unable to copy UPI ID')
+      setCopied(true)
+      setTimeout(() => setCopied(false), 3000)
+    } catch {
+      alert('Unable to copy UPI ID. Please copy it manually: ' + UPI_ID)
+    }
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    setSubmitting(true)
+    setSubmitError('')
+    setRecordSuccess(false)
+
+    try {
+      await contentService.donate({
+        donorName: formData.donorName.trim() || 'Anonymous',
+        donorEmail: formData.donorEmail.trim(),
+        amount: Number(formData.amount),
+        purpose: formData.purpose,
+        paymentMethod: 'upi',
+        transactionRef: formData.transactionRef.trim() || undefined,
+      })
+      setRecordSuccess(true)
+      setFormData({
+        donorName: '',
+        donorEmail: '',
+        amount: '',
+        purpose: offeringTypes[0],
+        transactionRef: '',
+      })
+    } catch (err) {
+      setSubmitError(
+        err?.response?.data?.message || err?.message || 'Failed to record donation.',
+      )
+    } finally {
+      setSubmitting(false)
     }
   }
 
@@ -73,26 +120,36 @@ export default function Donations() {
               <img
                 src={donationQR}
                 alt="Church Donation QR Code"
-                className="mx-auto mt-8 w-full max-w-sm rounded-2xl border border-[var(--color-border)]"
+                className="mx-auto mt-8 w-full max-w-sm rounded-2xl border border-[var(--color-border)] shadow-sm"
               />
 
-              <div className="mt-8 rounded-xl border border-[var(--color-border)] p-4">
+              <div className="mt-8 rounded-xl border border-[var(--color-border)] p-4 bg-white/70">
                 <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-ink-faint)]">
-                  UPI ID
+                  Official UPI ID
                 </p>
 
                 <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-                  <code className="rounded-lg bg-[var(--color-surface-warm)] px-3 py-2 text-sm">
+                  <code className="rounded-lg bg-[var(--color-surface-warm)] px-3 py-2 text-sm font-mono text-[var(--color-ink)]">
                     {UPI_ID}
                   </code>
 
                   <button
                     type="button"
                     onClick={copyUPI}
-                    className="rounded-lg border border-[var(--color-border)] p-2 hover:bg-[var(--color-surface-warm)]"
+                    className="flex items-center gap-1.5 rounded-lg border border-[var(--color-border)] px-3 py-2 text-sm font-medium hover:bg-[var(--color-surface-warm)] transition"
                     aria-label="Copy UPI ID"
                   >
-                    <Copy size={16} />
+                    {copied ? (
+                      <>
+                        <Check size={16} className="text-emerald-600" />
+                        <span className="text-emerald-600 text-xs font-semibold">Copied!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={16} />
+                        <span className="text-xs">Copy</span>
+                      </>
+                    )}
                   </button>
                 </div>
               </div>
@@ -107,36 +164,141 @@ export default function Donations() {
               </div>
             </div>
 
-            {/* Offerings */}
-            <div className="card p-8">
-              <h3 className="font-display text-3xl font-semibold text-[var(--color-ink)]">
-                Offering Categories
-              </h3>
+            {/* Offerings and Record Section */}
+            <div className="card p-8 flex flex-col justify-between">
+              <div>
+                <h3 className="font-display text-3xl font-semibold text-[var(--color-ink)]">
+                  Offering Categories
+                </h3>
 
-              <p className="mt-3 leading-7 text-[var(--color-ink-muted)]">
-                Kindly select the appropriate category while making your offering.
-              </p>
-
-              <ul className="mt-8 space-y-4">
-                {offeringTypes.map((offering) => (
-                  <li
-                    key={offering}
-                    className="rounded-xl border border-[var(--color-border)] p-4 transition hover:border-[var(--color-accent)]"
-                  >
-                    {offering}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-8 rounded-xl bg-[var(--color-accent-pale)] p-5">
-                <h4 className="font-semibold text-[var(--color-ink)]">
-                  After Your Offering
-                </h4>
-
-                <p className="mt-2 text-sm leading-6 text-[var(--color-ink-muted)]">
-                  Please share your payment screenshot with the church office
-                  for acknowledgement and receipt generation.
+                <p className="mt-3 leading-7 text-[var(--color-ink-muted)]">
+                  Kindly select the appropriate category while making your offering.
                 </p>
+
+                <ul className="mt-6 space-y-3">
+                  {offeringTypes.map((offering) => (
+                    <li
+                      key={offering}
+                      className="rounded-xl border border-[var(--color-border)] p-3 text-sm font-medium transition hover:border-[var(--color-accent)] bg-white/50"
+                    >
+                      {offering}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Giving Acknowledgement Form */}
+              <div className="mt-8 rounded-2xl bg-[var(--color-surface-warm)] p-6 border border-[var(--color-border)]">
+                <h4 className="font-display text-xl font-semibold text-[var(--color-ink)]">
+                  Acknowledge Your Offering
+                </h4>
+                <p className="mt-1 text-xs leading-5 text-[var(--color-ink-muted)]">
+                  Submit your details after making an offering for church records and acknowledgement.
+                </p>
+
+                {recordSuccess ? (
+                  <div className="mt-4 flex items-center gap-3 rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-emerald-800 text-sm">
+                    <CheckCircle2 size={20} className="shrink-0 text-emerald-600" />
+                    <div>
+                      <p className="font-semibold">Offering Details Received!</p>
+                      <p className="text-xs mt-0.5 text-emerald-700">Thank you for your generous heart. A member of our team will record and acknowledge your contribution.</p>
+                    </div>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="mt-4 grid gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="text-xs font-semibold text-[var(--color-ink)] block mb-1">
+                          Your Name
+                        </label>
+                        <input
+                          type="text"
+                          value={formData.donorName}
+                          onChange={(e) => setFormData({ ...formData, donorName: e.target.value })}
+                          placeholder="Your name or family name"
+                          className="w-full rounded-xl border border-[var(--color-border)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--color-accent)]"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-xs font-semibold text-[var(--color-ink)] block mb-1">
+                          Email Address *
+                        </label>
+                        <input
+                          type="email"
+                          required
+                          value={formData.donorEmail}
+                          onChange={(e) => setFormData({ ...formData, donorEmail: e.target.value })}
+                          placeholder="donor@example.com"
+                          className="w-full rounded-xl border border-[var(--color-border)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--color-accent)]"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="text-xs font-semibold text-[var(--color-ink)] block mb-1">
+                          Amount (₹ INR) *
+                        </label>
+                        <input
+                          type="number"
+                          min="1"
+                          required
+                          value={formData.amount}
+                          onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
+                          placeholder="Amount in ₹"
+                          className="w-full rounded-xl border border-[var(--color-border)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--color-accent)]"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-xs font-semibold text-[var(--color-ink)] block mb-1">
+                          Offering Category *
+                        </label>
+                        <select
+                          value={formData.purpose}
+                          onChange={(e) => setFormData({ ...formData, purpose: e.target.value })}
+                          className="w-full rounded-xl border border-[var(--color-border)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--color-accent)]"
+                        >
+                          {offeringTypes.map((type) => (
+                            <option key={type} value={type}>
+                              {type}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="text-xs font-semibold text-[var(--color-ink)] block mb-1">
+                        UPI Reference / UTR Number (Optional)
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.transactionRef}
+                        onChange={(e) => setFormData({ ...formData, transactionRef: e.target.value })}
+                        placeholder="e.g. 12-digit UPI transaction ID from your app"
+                        className="w-full rounded-xl border border-[var(--color-border)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--color-accent)]"
+                      />
+                    </div>
+
+                    {submitError && (
+                      <p className="text-xs font-medium text-red-600 mt-1">{submitError}</p>
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      className="btn-primary mt-2 w-full justify-center text-sm py-2.5 flex items-center gap-2"
+                    >
+                      {submitting ? (
+                        <>
+                          <Loader2 size={16} className="animate-spin" /> Recording...
+                        </>
+                      ) : (
+                        'Submit Offering Record'
+                      )}
+                    </button>
+                  </form>
+                )}
               </div>
             </div>
           </div>

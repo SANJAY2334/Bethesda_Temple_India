@@ -10,7 +10,7 @@ export const protect = asyncHandler(async (req, res, next) => {
 
   if (!token) {
     res.status(401)
-    throw new Error('Not authorized')
+    throw new Error('Not authorized - no token provided')
   }
 
   const revoked = await isTokenRevoked(token)
@@ -19,25 +19,54 @@ export const protect = asyncHandler(async (req, res, next) => {
     throw new Error('Token has been revoked. Please login again.')
   }
 
-  const decoded = jwt.verify(token, process.env.JWT_SECRET)
+  let decoded
+  try {
+    decoded = jwt.verify(token, process.env.JWT_SECRET)
+  } catch (error) {
+    res.status(401)
+    throw new Error(
+      error.name === 'TokenExpiredError'
+        ? 'Token has expired. Please login again.'
+        : 'Invalid token. Authorization denied.',
+    )
+  }
+
   const user = await User.findById(decoded.id).select('-password')
   if (!user || !user.active) {
     res.status(401)
-    throw new Error('Not authorized')
+    throw new Error('User not found or account inactive')
   }
-console.log('====================')
-console.log('USER ID:', user._id)
-console.log('USER ROLE:', user.role)
-console.log('USER NAME:', user.name)
-console.log('====================')
 
-req.user = user
-req.token = token
-next()
+  req.user = user
+  req.token = token
+  next()
+})
+
+export const optionalProtect = asyncHandler(async (req, _res, next) => {
+  const token = req.headers.authorization?.startsWith('Bearer ')
+    ? req.headers.authorization.split(' ')[1]
+    : null
+
+  if (token) {
+    try {
+      const revoked = await isTokenRevoked(token)
+      if (!revoked) {
+        const decoded = jwt.verify(token, process.env.JWT_SECRET)
+        const user = await User.findById(decoded.id).select('-password')
+        if (user && user.active) {
+          req.user = user
+          req.token = token
+        }
+      }
+    } catch {
+      // Ignore token verification errors for optional protect
+    }
+  }
+  next()
 })
 
 export const authorize = (...roles) => (req, res, next) => {
-  if (!roles.includes(req.user.role)) {
+  if (!req.user || !roles.includes(req.user.role)) {
     res.status(403)
     throw new Error('Insufficient permissions')
   }

@@ -3,12 +3,13 @@ import { applyCursorFilter, generateNextCursor, paginatedResponse } from '../mid
 
 export function list(model, publicFilter = {}) {
   return asyncHandler(async (req, res) => {
-    // Support pagination via query parameters
-    const limit = Math.min(parseInt(req.query.limit) || 20, 100)
+    const limit = Math.min(parseInt(req.query.limit, 10) || 20, 100)
     const cursor = req.query.cursor || null
 
-    // Apply cursor for pagination
-    let query = { ...publicFilter }
+    const isAdminOrEditor = req.user && ['admin', 'editor'].includes(req.user.role)
+    const effectiveFilter = isAdminOrEditor && !req.query.enforcePublic ? {} : { ...publicFilter }
+
+    let query = { ...effectiveFilter }
     if (cursor) {
       query = applyCursorFilter(query, cursor, '_id')
     }
@@ -16,31 +17,29 @@ export function list(model, publicFilter = {}) {
     // Fetch limit + 1 to determine if there are more results
     const items = await model
       .find(query)
-      .sort({ createdAt: -1, _id: 1 })
+      .sort({ createdAt: -1, _id: -1 })
       .limit(limit + 1)
       .lean()
 
-    // Check if there are more results
     const hasMore = items.length > limit
     const result = items.slice(0, limit)
-
-    // Generate next cursor from last item
     const nextCursor = hasMore ? generateNextCursor(result, '_id') : null
 
-    // Support both paginated and full responses for backward compatibility
     if (cursor || req.query.paginated === 'true') {
       res.json(paginatedResponse(result, nextCursor, hasMore))
     } else {
-      // Default: return all items (backward compatible)
-      const allData = await model.find(publicFilter).sort({ createdAt: -1 }).lean()
+      const allData = await model.find(effectiveFilter).sort({ createdAt: -1, _id: -1 }).lean()
       res.json(allData)
     }
   })
 }
 
-export function getOne(model, filter = {}) {
+export function getOne(model, publicFilter = {}) {
   return asyncHandler(async (req, res) => {
-    const data = await model.findOne({ _id: req.params.id, ...filter }).lean()
+    const isAdminOrEditor = req.user && ['admin', 'editor'].includes(req.user.role)
+    const effectiveFilter = isAdminOrEditor ? {} : publicFilter
+
+    const data = await model.findOne({ _id: req.params.id, ...effectiveFilter }).lean()
     if (!data) {
       res.status(404)
       throw new Error('Resource not found')

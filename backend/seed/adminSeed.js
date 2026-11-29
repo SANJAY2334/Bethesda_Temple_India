@@ -7,7 +7,7 @@ dotenv.config()
 
 await connectDB()
 
-let email = process.env.SEED_ADMIN_EMAIL || 'admin@graceharbor.church'
+let email = process.env.SEED_ADMIN_EMAIL || 'admin@bethesdatemple.org'
 let password = process.env.SEED_ADMIN_PASSWORD
 
 if (!password || password === 'ChangeMe123!') {
@@ -20,7 +20,7 @@ if (!password || password === 'ChangeMe123!') {
 const existing = await User.findOne({ email })
 if (!existing) {
   await User.create({
-    name: ' Admin',
+    name: 'Admin',
     email,
     password,
     role: 'admin',

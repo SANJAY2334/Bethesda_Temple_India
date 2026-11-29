@@ -17,6 +17,7 @@ const Donations = lazy(() => import('@/pages/public/Donations'))
 const PrayerRequests = lazy(() => import('@/pages/public/PrayerRequests'))
 const Contact = lazy(() => import('@/pages/public/Contact'))
 const Livestream = lazy(() => import('@/pages/public/Livestream'))
+const Volunteer = lazy(() => import('@/pages/public/Volunteer'))
 const NotFound = lazy(() => import('@/pages/public/NotFound'))
 const AdminLogin = lazy(() => import('@/pages/auth/AdminLogin'))
 const AdminHome = lazy(() => import('@/pages/admin/AdminHome'))
@@ -26,6 +27,7 @@ const ManageGallery = lazy(() => import('@/pages/admin/ManageGallery'))
 const ManageTestimonials = lazy(() => import('@/pages/admin/ManageTestimonials'))
 const ManageDonations = lazy(() => import('@/pages/admin/ManageDonations'))
 const ManagePrayerRequests = lazy(() => import('@/pages/admin/ManagePrayerRequests'))
+const ManageVolunteers = lazy(() => import('@/pages/admin/ManageVolunteers'))
 const ManageLivestream = lazy(() => import('@/pages/admin/ManageLivestream'))
 const HomepageContent = lazy(() => import('@/pages/admin/HomepageContent'))
 
@@ -47,7 +49,8 @@ export function AppRouter() {
             <Route path="prayer-requests" element={<PrayerRequests />} />
             <Route path="contact" element={<Contact />} />
             <Route path="livestream" element={<Livestream />} />
-            <Route path="volunteer" element={<Ministries />} />
+            <Route path="volunteer" element={<Volunteer />} />
+            <Route path="volunteers" element={<Volunteer />} />
           </Route>
 
           <Route element={<AuthLayout />}>
@@ -69,6 +72,7 @@ export function AppRouter() {
             <Route path="testimonials" element={<ManageTestimonials />} />
             <Route path="donations" element={<ManageDonations />} />
             <Route path="prayer-requests" element={<ManagePrayerRequests />} />
+            <Route path="volunteers" element={<ManageVolunteers />} />
             <Route path="homepage" element={<HomepageContent />} />
             <Route path="livestream" element={<ManageLivestream />} />
           </Route>

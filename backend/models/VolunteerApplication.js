@@ -20,6 +20,13 @@ const volunteerApplicationSchema = new mongoose.Schema(
       required: true,
     },
 
+    whatsappNumber: {
+      type: String,
+      trim: true,
+    },
+
+    photoUrl: String,
+
     dob: Date,
 
     gender: {
@@ -29,6 +36,11 @@ const volunteerApplicationSchema = new mongoose.Schema(
 
     address: String,
 
+    isNewMember: {
+      type: Boolean,
+      default: false,
+    },
+
     baptized: {
       type: Boolean,
       default: false,
@@ -37,6 +49,16 @@ const volunteerApplicationSchema = new mongoose.Schema(
     churchMember: {
       type: Boolean,
       default: false,
+    },
+
+    previousChurchName: {
+      type: String,
+      trim: true,
+    },
+
+    pastorName: {
+      type: String,
+      trim: true,
     },
 
     attendingSince: String,
@@ -55,6 +77,11 @@ const volunteerApplicationSchema = new mongoose.Schema(
     preferredService: {
       type: String,
       enum: ["Morning", "Evening", "Both"],
+    },
+
+    educationProfession: {
+      type: String,
+      trim: true,
     },
 
     experience: String,

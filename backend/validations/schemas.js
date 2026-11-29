@@ -53,6 +53,14 @@ export const donationOrderSchema = z.object({
   donorEmail: z.string().email('Please provide a valid email address'),
   amount: z.coerce.number().min(1, 'Donation amount must be at least 1'),
   purpose: z.string().max(500).optional(),
+  paymentMethod: z.enum(['upi', 'razorpay', 'offline', 'bank_transfer']).optional(),
+  transactionRef: z.string().max(200).optional(),
+  notes: z.string().max(1000).optional(),
+})
+
+export const donationStatusUpdateSchema = z.object({
+  status: z.enum(['pending', 'created', 'paid', 'failed', 'refunded']),
+  notes: z.string().max(1000).optional(),
 })
 
 export const donationVerifySchema = z.object({
@@ -110,4 +118,47 @@ export const contactSchema = z.object({
   name: z.string().min(2),
   email: z.string().email(),
   message: z.string().min(8),
+})
+
+export const livestreamSchema = z.object({
+  title: z.string().min(2, 'Title must be at least 2 characters'),
+  description: z.string().optional(),
+  youtubeUrl: z.string().url('Must be a valid YouTube URL'),
+  isLive: z.boolean().optional(),
+  scheduledAt: z.string().nullable().optional().or(z.coerce.date().nullable().optional()),
+})
+
+export const volunteerApplicationSchema = z.object({
+  fullName: z.string().min(2, 'Full name is required'),
+  email: z.string().email('Valid email is required'),
+  phone: z.string().min(6, 'Valid phone number is required'),
+  whatsappNumber: z.string().optional(),
+  photoUrl: z.string().optional(),
+  dob: z.preprocess((v) => (v === '' ? undefined : v), z.coerce.date().optional()),
+  gender: z.enum(['Male', 'Female', 'Other']).optional(),
+  address: z.string().optional(),
+  isNewMember: z.boolean().optional(),
+  baptized: z.boolean().optional(),
+  churchMember: z.boolean().optional(),
+  previousChurchName: z.string().optional(),
+  pastorName: z.string().optional(),
+  attendingSince: z.string().optional(),
+  ministries: z.array(z.string()).optional(),
+  availability: z.enum(['Weekdays', 'Weekends', 'Both']).optional(),
+  preferredService: z.enum(['Morning', 'Evening', 'Both']).optional(),
+  educationProfession: z.string().optional(),
+  experience: z.string().optional(),
+  skills: z.string().optional(),
+  testimony: z.string().optional(),
+  emergencyContact: z
+    .object({
+      name: z.string().optional(),
+      relation: z.string().optional(),
+      phone: z.string().optional(),
+    })
+    .optional(),
+})
+
+export const volunteerStatusSchema = z.object({
+  status: z.enum(['Pending', 'Approved', 'Rejected']),
 })
