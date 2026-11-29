@@ -12,6 +12,7 @@ import contactRoutes from './contactRoutes.js'
 import uploadRoutes from './uploadRoutes.js'
 import liveStreamRoutes from './liveStreamRoutes.js'
 import volunteerRoutes from './volunteerRoutes.js'
+import matrimonialRoutes from './matrimonialRoutes.js'
 
 import { generateCsrfToken } from '../middleware/csrfMiddleware.js'
 import { protect, authorize } from '../middleware/authMiddleware.js'
@@ -22,6 +23,7 @@ import { PrayerRequest } from '../models/PrayerRequest.js'
 import { Testimonial } from '../models/Testimonial.js'
 import { Donation } from '../models/Donation.js'
 import VolunteerApplication from '../models/VolunteerApplication.js'
+import MatrimonialProfile from '../models/MatrimonialProfile.js'
 
 export const apiRouter = Router()
 
@@ -43,6 +45,7 @@ apiRouter.get(
         testimonials,
         donations,
         volunteers,
+        matrimonial,
       ] = await Promise.all([
         Sermon.countDocuments().catch(() => 0),
         Event.countDocuments().catch(() => 0),
@@ -51,6 +54,7 @@ apiRouter.get(
         Testimonial.countDocuments().catch(() => 0),
         Donation.countDocuments().catch(() => 0),
         VolunteerApplication.countDocuments().catch(() => 0),
+        MatrimonialProfile.countDocuments().catch(() => 0),
       ])
 
       res.json({
@@ -61,6 +65,7 @@ apiRouter.get(
         testimonials,
         donations,
         volunteers,
+        matrimonial,
       })
     } catch (error) {
       next(error)
@@ -87,3 +92,6 @@ apiRouter.use('/livestream', liveStreamRoutes)
 
 // Volunteer Ministry
 apiRouter.use('/volunteers', volunteerRoutes)
+
+// Matrimonial
+apiRouter.use('/matrimonial', matrimonialRoutes)

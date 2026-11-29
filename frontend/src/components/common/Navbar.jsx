@@ -50,6 +50,7 @@ const groups = [
     items: [
       ['Prayer Requests', '/prayer-requests'],
       ['Volunteer Registration', '/volunteer'],
+      ['Matrimonial', '/matrimonial'],
       ['Donations', '/donations'],
     ],
   },

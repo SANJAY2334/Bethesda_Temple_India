@@ -2,6 +2,7 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import {
   BarChart3,
   CalendarDays,
+  Heart,
   HeartHandshake,
   Image,
   LogOut,
@@ -22,6 +23,7 @@ const adminLinks = [
   ['Donations', '/admin/donations', HeartHandshake],
   ['Prayer Requests', '/admin/prayer-requests', HeartHandshake],
   ['Volunteers', '/admin/volunteers', Users],
+  ['Matrimonial', '/admin/matrimonial', Heart],
   ['Livestream', '/admin/livestream', Radio],
   ['Homepage', '/admin/homepage', Settings],
 ]

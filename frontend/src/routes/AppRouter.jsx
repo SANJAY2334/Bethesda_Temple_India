@@ -18,6 +18,7 @@ const PrayerRequests = lazy(() => import('@/pages/public/PrayerRequests'))
 const Contact = lazy(() => import('@/pages/public/Contact'))
 const Livestream = lazy(() => import('@/pages/public/Livestream'))
 const Volunteer = lazy(() => import('@/pages/public/Volunteer'))
+const Matrimonial = lazy(() => import('@/pages/public/Matrimonial'))
 const NotFound = lazy(() => import('@/pages/public/NotFound'))
 const AdminLogin = lazy(() => import('@/pages/auth/AdminLogin'))
 const AdminHome = lazy(() => import('@/pages/admin/AdminHome'))
@@ -28,6 +29,7 @@ const ManageTestimonials = lazy(() => import('@/pages/admin/ManageTestimonials')
 const ManageDonations = lazy(() => import('@/pages/admin/ManageDonations'))
 const ManagePrayerRequests = lazy(() => import('@/pages/admin/ManagePrayerRequests'))
 const ManageVolunteers = lazy(() => import('@/pages/admin/ManageVolunteers'))
+const ManageMatrimonial = lazy(() => import('@/pages/admin/ManageMatrimonial'))
 const ManageLivestream = lazy(() => import('@/pages/admin/ManageLivestream'))
 const HomepageContent = lazy(() => import('@/pages/admin/HomepageContent'))
 
@@ -51,6 +53,7 @@ export function AppRouter() {
             <Route path="livestream" element={<Livestream />} />
             <Route path="volunteer" element={<Volunteer />} />
             <Route path="volunteers" element={<Volunteer />} />
+            <Route path="matrimonial" element={<Matrimonial />} />
           </Route>
 
           <Route element={<AuthLayout />}>
@@ -73,6 +76,7 @@ export function AppRouter() {
             <Route path="donations" element={<ManageDonations />} />
             <Route path="prayer-requests" element={<ManagePrayerRequests />} />
             <Route path="volunteers" element={<ManageVolunteers />} />
+            <Route path="matrimonial" element={<ManageMatrimonial />} />
             <Route path="homepage" element={<HomepageContent />} />
             <Route path="livestream" element={<ManageLivestream />} />
           </Route>

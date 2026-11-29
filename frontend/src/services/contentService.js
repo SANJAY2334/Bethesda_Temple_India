@@ -190,6 +190,22 @@ export const contentService = {
     api.put(`/volunteers/${id}/status`, { status }).then((res) => res.data),
   deleteVolunteer: (id) => api.delete(`/volunteers/${id}`).then((res) => res.data),
 
+  // Matrimonial
+  uploadMatrimonialFile: (file) => {
+    const formData = new FormData()
+    formData.append('file', file)
+    return api
+      .post('/matrimonial/upload-file', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      })
+      .then((res) => res.data)
+  },
+  submitMatrimonialProfile: (data) => api.post('/matrimonial', data).then((res) => res.data),
+  adminMatrimonial: () => api.get('/matrimonial').then((res) => res.data?.data || res.data || []),
+  updateMatrimonialStatus: (id, status) =>
+    api.put(`/matrimonial/${id}/status`, { status }).then((res) => res.data),
+  deleteMatrimonial: (id) => api.delete(`/matrimonial/${id}`).then((res) => res.data),
+
   // Livestream
   livestream: () => api.get('/livestream').then((res) => res.data),
   saveLivestream: (data) => api.post('/livestream', data).then((res) => res.data),
@@ -212,6 +228,7 @@ export const contentService = {
             testimonials: 0,
             donations: 0,
             volunteers: 0,
+            matrimonial: 0,
           }
         }
         return Promise.all([
@@ -222,7 +239,8 @@ export const contentService = {
           api.get('/testimonials/admin').then((r) => r.data?.length || 0).catch(() => 0),
           api.get('/donations').then((r) => r.data?.length || 0).catch(() => 0),
           api.get('/volunteers').then((r) => (r.data?.data || r.data || []).length || 0).catch(() => 0),
-        ]).then(([sermons, events, gallery, prayers, testimonials, donations, volunteers]) => ({
+          api.get('/matrimonial').then((r) => (r.data?.data || r.data || []).length || 0).catch(() => 0),
+        ]).then(([sermons, events, gallery, prayers, testimonials, donations, volunteers, matrimonial]) => ({
           sermons,
           events,
           gallery,
@@ -230,6 +248,7 @@ export const contentService = {
           testimonials,
           donations,
           volunteers,
+          matrimonial,
         }))
       }),
 }

@@ -162,3 +162,97 @@ export const volunteerApplicationSchema = z.object({
 export const volunteerStatusSchema = z.object({
   status: z.enum(['Pending', 'Approved', 'Rejected']),
 })
+
+const optionalDate = z.preprocess(
+  (v) => (v === '' || v === null || v === undefined ? undefined : v),
+  z.coerce.date().optional(),
+)
+
+const optionalNumber = z.preprocess(
+  (v) => (v === '' || v === null || v === undefined ? undefined : Number(v)),
+  z.number().int().min(0).optional(),
+)
+
+export const matrimonialProfileSchema = z.object({
+  // 1. Personal Information
+  fullName: z.string().min(2, 'Full name is required'),
+  dob: optionalDate,
+  age: optionalNumber,
+  gender: z.enum(['Male', 'Female']).optional(),
+  maritalStatus: z.enum(['Never Married', 'Divorced', 'Widowed']).optional(),
+  height: z.string().optional(),
+  bloodGroup: z.string().optional(),
+  currentLocation: z.string().optional(),
+  nativePlace: z.string().optional(),
+  profilePhotoUrl: z.string().optional(),
+
+  // 2. Contact Information
+  mobileNumber: z.string().min(6, 'Valid mobile number is required'),
+  whatsappNumber: z.string().optional(),
+  email: z.string().email('Valid email is required'),
+  residentialAddress: z.string().optional(),
+  preferredContactPerson: z.enum(['Self', 'Father', 'Mother', 'Guardian']).optional(),
+  contactPersonMobile: z.string().optional(),
+
+  // 3. Educational & Professional Details
+  highestQualification: z.string().optional(),
+  collegeUniversity: z.string().optional(),
+  occupation: z.string().optional(),
+  companyOrganization: z.string().optional(),
+  annualIncome: z.string().optional(),
+  workLocation: z.string().optional(),
+
+  // 4. Christian Faith & Church Details
+  denomination: z.enum(['Baptist', 'CSI', 'Pentecostal', 'Catholic', 'Other']).optional(),
+  churchName: z.string().optional(),
+  churchLocation: z.string().optional(),
+  pastorName: z.string().optional(),
+  baptismStatus: z.enum(['Baptized', 'Not Baptized']).optional(),
+  baptismDate: optionalDate,
+  membershipDuration: z.string().optional(),
+  spiritualBackground: z.string().optional(),
+
+  // 5. Family Background
+  fatherName: z.string().optional(),
+  fatherOccupation: z.string().optional(),
+  motherName: z.string().optional(),
+  motherOccupation: z.string().optional(),
+  siblingsCount: optionalNumber,
+  brothersCount: optionalNumber,
+  sistersCount: optionalNumber,
+  familyNativePlace: z.string().optional(),
+  familyChurchDenomination: z.string().optional(),
+  familyBackgroundDescription: z.string().optional(),
+
+  // 6. Partner Preferences
+  preferredAgeRange: z.string().optional(),
+  preferredHeight: z.string().optional(),
+  preferredEducation: z.string().optional(),
+  preferredOccupation: z.string().optional(),
+  preferredLocation: z.string().optional(),
+  preferredDenomination: z.string().optional(),
+  preferredMaritalStatus: z.string().optional(),
+  otherExpectations: z.string().optional(),
+
+  // 7. About Yourself
+  aboutYourself: z.string().optional(),
+  hobbiesInterests: z.string().optional(),
+  spiritualValues: z.string().optional(),
+  marriageExpectations: z.string().optional(),
+  additionalNotes: z.string().optional(),
+
+  // 8. Documents & Declaration
+  baptismCertificateUrl: z.string().optional(),
+  membershipProofUrl: z.string().optional(),
+  identityVerificationUrl: z.string().optional(),
+  declarations: z.object({
+    accurateInfo: z.literal(true, { errorMap: () => ({ message: 'All declarations must be accepted' }) }),
+    consentCollection: z.literal(true, { errorMap: () => ({ message: 'All declarations must be accepted' }) }),
+    authorizeSharing: z.literal(true, { errorMap: () => ({ message: 'All declarations must be accepted' }) }),
+    privacyUnderstood: z.literal(true, { errorMap: () => ({ message: 'All declarations must be accepted' }) }),
+  }),
+})
+
+export const matrimonialStatusSchema = z.object({
+  status: z.enum(['Pending', 'Approved', 'Rejected']),
+})

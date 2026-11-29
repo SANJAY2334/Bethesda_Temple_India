@@ -8,7 +8,7 @@
 import { Link } from 'react-router-dom'
 import { Mail, MapPin, Phone } from 'lucide-react'
 
-const quickLinks = ['Sermons', 'Events', 'Prayer Requests', 'Volunteer', 'Donations', 'Contact']
+const quickLinks = ['Sermons', 'Events', 'Prayer Requests', 'Volunteer', 'Matrimonial', 'Donations', 'Contact']
 
 export function Footer() {
   return (

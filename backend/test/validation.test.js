@@ -7,6 +7,8 @@ import {
   contactSchema,
   volunteerApplicationSchema,
   volunteerStatusSchema,
+  matrimonialProfileSchema,
+  matrimonialStatusSchema,
   livestreamSchema,
   donationStatusUpdateSchema,
 } from '../validations/schemas.js'
@@ -145,4 +147,36 @@ test('Validation: volunteerApplicationSchema accepts full volunteer registration
     },
   }
   assert.equal(volunteerApplicationSchema.safeParse(fullPayload).success, true)
+})
+
+test('Validation: matrimonialProfileSchema requires declarations and valid contact details', () => {
+  const validProfile = {
+    fullName: 'Daniel Isaac',
+    dob: '1997-04-12',
+    age: 29,
+    gender: 'Male',
+    maritalStatus: 'Never Married',
+    height: "5'9\"",
+    currentLocation: 'Belagavi, Karnataka',
+    mobileNumber: '+91 9876543210',
+    email: 'daniel@example.com',
+    preferredContactPerson: 'Self',
+    denomination: 'Pentecostal',
+    baptismStatus: 'Baptized',
+    declarations: {
+      accurateInfo: true,
+      consentCollection: true,
+      authorizeSharing: true,
+      privacyUnderstood: true,
+    },
+  }
+  assert.equal(matrimonialProfileSchema.safeParse(validProfile).success, true)
+
+  const missingDeclaration = {
+    ...validProfile,
+    declarations: { ...validProfile.declarations, privacyUnderstood: false },
+  }
+  assert.equal(matrimonialProfileSchema.safeParse(missingDeclaration).success, false)
+  assert.equal(matrimonialStatusSchema.safeParse({ status: 'Approved' }).success, true)
+  assert.equal(matrimonialStatusSchema.safeParse({ status: 'Invalid' }).success, false)
 })

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { HeartHandshake, Mic2, Music2, Sparkles, UsersRound, Users, Loader2 } from 'lucide-react'
+import { Heart, HeartHandshake, Mic2, Music2, Sparkles, UsersRound, Users, Loader2 } from 'lucide-react'
 import { useApi } from '@/hooks/useApi'
 import { contentService } from '@/services/contentService'
 
@@ -9,6 +9,7 @@ const MODULE_CONFIG = [
   { label: 'Gallery Assets', to: '/admin/gallery', statKey: 'gallery', icon: UsersRound },
   { label: 'Prayer Requests', to: '/admin/prayer-requests', statKey: 'prayers', icon: HeartHandshake },
   { label: 'Volunteers', to: '/admin/volunteers', statKey: 'volunteers', icon: Users },
+  { label: 'Matrimonial', to: '/admin/matrimonial', statKey: 'matrimonial', icon: Heart },
   { label: 'Testimonials', to: '/admin/testimonials', statKey: 'testimonials', icon: Music2 },
   { label: 'Donations', to: '/admin/donations', statKey: 'donations', icon: HeartHandshake },
 ]
