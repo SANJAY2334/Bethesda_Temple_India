@@ -164,11 +164,21 @@ export default function Matrimonial() {
     reader.readAsDataURL(file)
   }
 
-  const handleDocumentChange = (setter) => (e) => {
+  const handleDocumentChange = (setter, { allowWord = false } = {}) => (e) => {
     const file = e.target.files?.[0]
     if (!file) return
-    if (!file.type.startsWith('image/') && file.type !== 'application/pdf') {
-      setErrorMsg('Documents must be an image or PDF file.')
+    const isImage = file.type.startsWith('image/')
+    const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name)
+    const isWord =
+      file.type === 'application/msword' ||
+      file.type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' ||
+      /\.(doc|docx)$/i.test(file.name)
+    if (!isImage && !isPdf && !(allowWord && isWord)) {
+      setErrorMsg(
+        allowWord
+          ? 'Documents must be an image, Word (.doc/.docx), or PDF file.'
+          : 'Documents must be an image or PDF file.',
+      )
       return
     }
     if (file.size > 5 * 1024 * 1024) {
@@ -1248,15 +1258,15 @@ export default function Matrimonial() {
                       </div>
                     </div>
 
-                    {/* Church Membership Proof (Optional) */}
+                    {/* Marriage Bio Data (Optional) */}
                     <div className="rounded-2xl border border-[var(--color-border)] bg-white/60 p-4">
                       <span className="block text-xs font-semibold text-[var(--color-ink)] mb-1">
-                        Church Membership Proof (Optional)
+                        Marriage Bio Data (Optional)
                       </span>
                       <p className="text-xs text-[var(--color-ink-muted)] mb-2 truncate">
                         {membershipProofFile
                           ? `Selected: ${membershipProofFile.name}`
-                          : 'Image or PDF up to 5 MB'}
+                          : 'Image, Word, or PDF up to 5 MB'}
                       </p>
                       <div className="flex items-center gap-2">
                         <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--color-border)] bg-white px-3.5 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:border-[var(--color-accent)]">
@@ -1264,8 +1274,8 @@ export default function Matrimonial() {
                           {membershipProofFile ? 'Replace' : 'Upload File'}
                           <input
                             type="file"
-                            accept="image/*,.pdf"
-                            onChange={handleDocumentChange(setMembershipProofFile)}
+                            accept="image/*,.pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                            onChange={handleDocumentChange(setMembershipProofFile, { allowWord: true })}
                             className="hidden"
                           />
                         </label>

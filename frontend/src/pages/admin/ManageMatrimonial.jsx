@@ -412,7 +412,7 @@ export default function ManageMatrimonial() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 rounded-full border border-[#18324a]/15 bg-white px-4 py-2 text-xs font-semibold text-[#18324a] hover:border-[#4b83ad]"
                     >
-                      Membership Proof <ExternalLink size={12} />
+                      Marriage Bio Data <ExternalLink size={12} />
                     </a>
                   )}
                   {selectedProfile.identityVerificationUrl && (
