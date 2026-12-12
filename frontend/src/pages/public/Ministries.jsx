@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
 import { ContentCard } from '@/components/ui/ContentCard'
 import { CTA } from '@/components/ui/CTA'
 import { PageTransition } from '@/components/common/PageTransition'
@@ -8,8 +9,6 @@ import { SEO } from '@/components/common/SEO'
 import { RevealPage } from '@/components/ui/shared'
 import { ministries } from '@/utils/content'
 import { images } from '@/utils/images'
-
-const anchors = ['youth', 'village-outreach', 'sunday-school', 'men-women']
 
 export default function Ministries() {
   const location = useLocation()
@@ -43,17 +42,31 @@ export default function Ministries() {
         <section className="container-soft py-16" aria-labelledby="ministries-list-heading">
           <h2 id="ministries-list-heading" className="sr-only">Ministry areas</h2>
           <ul className="grid gap-6 md:grid-cols-2">
-            {ministries.map((ministry, index) => (
-              <li id={anchors[index]} key={ministry.title} className="reveal scroll-mt-28">
-                <ContentCard title={ministry.title}>
-                  <p className="leading-7">{ministry.summary}</p>
-                  <p className="mt-3 leading-7">
-                    Volunteer teams are trained, background-checked where appropriate, and supported
-                    with clear pastoral oversight.
-                  </p>
-                </ContentCard>
-              </li>
-            ))}
+            {ministries.map((ministry) => {
+              const Icon = ministry.icon
+              return (
+                <li id={ministry.slug} key={ministry.slug} className="reveal scroll-mt-28">
+                  <ContentCard title={ministry.title} meta={ministry.eyebrow}>
+                    <p className="leading-7">{ministry.summary}</p>
+                    <p className="mt-3 leading-7">
+                      Volunteer teams are trained, background-checked where appropriate, and supported
+                      with clear pastoral oversight.
+                    </p>
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-3 pt-2">
+                      <Link
+                        to={ministry.to}
+                        className="btn-outline"
+                        aria-label={`Explore ${ministry.title}`}
+                      >
+                        <Icon size={16} aria-hidden="true" />
+                        Explore Ministry
+                        <ArrowRight size={16} aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </ContentCard>
+                </li>
+              )
+            })}
           </ul>
         </section>
         <CTA

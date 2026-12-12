@@ -29,10 +29,11 @@ const groups = [
   label: 'Ministries',
   to: '/ministries',
   items: [
-    ['Youth Ministry', '/ministries#youth'],
-    ['Village Outreach Ministry', '/ministries#village-outreach'],
-    ['Sunday School', '/ministries#sunday-school'],
-    ["Women's & Men's Ministry", '/ministries#men-women'],
+    ['All Ministries', '/ministries'],
+    ['Youth Ministry', '/ministries/youth'],
+    ['Village Outreach Ministry', '/ministries/village-outreach'],
+    ['Sunday School', '/ministries/sunday-school'],
+    ["Women's & Men's Ministry", '/ministries/men-women'],
   ],
 },
   {

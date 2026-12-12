@@ -10,6 +10,7 @@ import { ProtectedRoute } from '@/routes/ProtectedRoute'
 const Home = lazy(() => import('@/pages/public/Home'))
 const About = lazy(() => import('@/pages/public/About'))
 const Ministries = lazy(() => import('@/pages/public/Ministries'))
+const MinistryDetail = lazy(() => import('@/pages/public/MinistryDetail'))
 const Sermons = lazy(() => import('@/pages/public/Sermons'))
 const Events = lazy(() => import('@/pages/public/Events'))
 const Gallery = lazy(() => import('@/pages/public/Gallery'))
@@ -44,6 +45,7 @@ export function AppRouter() {
             <Route index element={<Home />} />
             <Route path="about" element={<About />} />
             <Route path="ministries" element={<Ministries />} />
+            <Route path="ministries/:slug" element={<MinistryDetail />} />
             <Route path="sermons" element={<Sermons />} />
             <Route path="events" element={<Events />} />
             <Route path="gallery" element={<Gallery />} />
