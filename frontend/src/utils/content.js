@@ -20,8 +20,21 @@ summary:
 'Mentoring young people into resilient faith through discipleship, fellowship, worship, and service.',
 description:
 'Our Youth Ministry walks alongside teenagers and young adults as they build a grounded, personal faith in Jesus Christ. Through honest conversations in Scripture, vibrant worship, mentorship, and practical service, young people discover their calling and grow together in community.',
-schedule: 'Saturdays · 4:30 PM – 6:00 PM',
 location: 'Main Sanctuary & Youth Hall',
+gallery: [
+{
+src: '/youth-ministry-1.jpg',
+alt: 'Bethesda Temple Youth Ministry worship team group portrait',
+},
+{
+src: '/youth-ministry-2.jpg',
+alt: 'Youth Ministry team gathered together in fellowship',
+},
+{
+src: '/youth-ministry-3.jpg',
+alt: 'Youth Ministry leading worship and praise on stage',
+},
+],
 highlights: [
 'Interactive Bible study and relevant life-application discussions',
 'Youth-led worship, prayer nights, and creative arts',
@@ -40,7 +53,6 @@ summary:
 'Sharing God’s love through evangelism, community support, outreach programs, and compassionate service in surrounding villages.',
 description:
 'Our Village Outreach Ministry extends the compassion of Christ beyond our church walls into surrounding rural communities. Teams visit nearby villages to share the Gospel, pray with families, distribute essentials, and build lasting relationships of hope and care.',
-schedule: 'Monthly Outreach Trips · First Saturday',
 location: 'Surrounding Villages around Belagavi',
 highlights: [
 'Gospel proclamation, personal prayer, and pastoral visitation',
@@ -60,7 +72,6 @@ summary:
 'Providing engaging biblical education and spiritual formation for children in a safe and nurturing environment.',
 description:
 'Our Sunday School is dedicated to helping children know the love of Jesus and understand the Bible in joyful, age-appropriate ways. Through storytelling, songs, memory verses, and creative activities, children learn foundational truths of faith in a safe, welcoming setting.',
-schedule: 'Sundays · During Morning Worship (11:00 AM)',
 location: 'Children’s Classrooms, Bethesda Temple',
 highlights: [
 'Age-appropriate Bible lessons, storytelling, and memory verses',
@@ -80,7 +91,6 @@ summary:
 'Encouraging spiritual growth, fellowship, mentoring, prayer, and mutual support among men and women.',
 description:
 "Our Women's & Men's Ministry creates dedicated spaces for adults to grow deeper in Scripture, strengthen their families, and support one another through every season of life. Through prayer circles, discipleship groups, and mentoring, believers are equipped to live out their faith daily.",
-schedule: 'Bi-weekly Fellowship & Prayer Gatherings',
 location: 'Prayer Chapel & Fellowship Hall',
 highlights: [
 'Dedicated women’s and men’s Bible study and prayer circles',

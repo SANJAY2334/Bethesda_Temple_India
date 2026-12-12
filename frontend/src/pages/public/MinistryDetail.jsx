@@ -1,5 +1,5 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, Calendar, Check, MapPin, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, MapPin, ShieldCheck } from 'lucide-react'
 import { CTA } from '@/components/ui/CTA'
 import { PageTransition } from '@/components/common/PageTransition'
 import { SectionHero } from '@/components/ui/SectionHero'
@@ -105,17 +105,6 @@ export default function MinistryDetail() {
 
               <dl className="mt-6 space-y-5 border-t border-[var(--color-border)] pt-6">
                 <div className="flex items-start gap-3">
-                  <Calendar size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--color-accent)]" />
-                  <div>
-                    <dt className="text-xs font-semibold uppercase tracking-wider text-[var(--color-ink-faint)]">
-                      Gathering Time
-                    </dt>
-                    <dd className="mt-1 text-sm font-medium text-[var(--color-ink)]">
-                      {ministry.schedule}
-                    </dd>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
                   <MapPin size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--color-accent)]" />
                   <div>
                     <dt className="text-xs font-semibold uppercase tracking-wider text-[var(--color-ink-faint)]">
@@ -140,6 +129,37 @@ export default function MinistryDetail() {
             </aside>
           </div>
         </section>
+
+        {ministry.gallery?.length > 0 && (
+          <section
+            className="container-soft border-t border-[var(--color-border)] py-14"
+            aria-labelledby="ministry-gallery-heading"
+          >
+            <p className="text-sm font-semibold uppercase tracking-widest text-[var(--color-accent)]">
+              Gallery
+            </p>
+            <h2
+              id="ministry-gallery-heading"
+              className="font-display mt-2 text-3xl font-semibold text-[var(--color-ink)]"
+            >
+              Moments from {ministry.title}
+            </h2>
+            <ul className="mt-6 grid gap-6 md:grid-cols-3">
+              {ministry.gallery.map((photo) => (
+                <li key={photo.src} className="card overflow-hidden">
+                  <div className="aspect-[4/3] overflow-hidden bg-[var(--color-surface-warm)]">
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section
           className="container-soft border-t border-[var(--color-border)] py-14"
