@@ -120,6 +120,24 @@ summary:
 description:
 "Our Women's & Men's Ministry creates dedicated spaces for adults to grow deeper in Scripture, strengthen their families, and support one another through every season of life. Through prayer circles, discipleship groups, and mentoring, believers are equipped to live out their faith daily.",
 location: 'Prayer Chapel & Fellowship Hall',
+gallery: [
+{
+src: '/men-women-1.jpg',
+alt: "Bethesda Temple Men's Ministry group portrait",
+},
+{
+src: '/men-women-2.jpg',
+alt: "Women's & Men's Ministry fellowship gathering",
+},
+{
+src: '/men-women-3.jpg',
+alt: 'Church men and women gathered together in fellowship',
+},
+{
+src: '/men-women-4.jpg',
+alt: "Bethesda Temple Women's Ministry group portrait",
+},
+],
 highlights: [
 'Dedicated women’s and men’s Bible study and prayer circles',
 'Intergenerational mentoring and family encouragement',

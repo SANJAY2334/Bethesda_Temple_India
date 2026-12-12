@@ -6,9 +6,19 @@ import { SEO } from '@/components/common/SEO'
 import { useReveal } from '@/hooks/useReveal'
 import { useApi } from '@/hooks/useApi'
 import { contentService } from '@/services/contentService'
+import { ministries } from '@/utils/content'
 import { images } from '@/utils/images'
 
+const ministryGallery = ministries.flatMap((ministry) =>
+  (ministry.gallery || []).map((photo, index) => ({
+    _id: `ministry-${ministry.slug}-${index}`,
+    imageUrl: photo.src,
+    caption: photo.alt,
+  }))
+)
+
 const fallbackGallery = [
+  ...ministryGallery,
   { _id: 'f1', imageUrl: images.worshipHall, caption: 'Worship Hall' },
   { _id: 'f2', imageUrl: images.community, caption: 'Community' },
   { _id: 'f3', imageUrl: images.prayer, caption: 'Prayer' },
@@ -21,8 +31,11 @@ export default function Gallery() {
   useReveal(scope)
   const { data: apiGallery, loading, error } = useApi(contentService.gallery)
 
-  // Use API data when available, otherwise show fallback images
-  const gallery = !loading && !error && apiGallery?.length > 0 ? apiGallery : fallbackGallery
+  // Use API data combined with ministry photos when available, otherwise show all fallback + ministry images
+  const gallery =
+    !loading && !error && apiGallery?.length > 0
+      ? [...apiGallery, ...ministryGallery]
+      : fallbackGallery
 
   return (
     <PageTransition>
@@ -55,7 +68,7 @@ export default function Gallery() {
                   src={item.imageUrl}
                   alt={item.caption || 'Bethesda Temple community moment'}
                   loading="lazy"
-                  className="h-full w-full object-cover transition duration-700 hover:scale-105"
+                  className="h-full w-full object-cover object-top transition duration-700 hover:scale-105"
                 />
               </figure>
             ))}
