@@ -83,6 +83,24 @@ summary:
 description:
 'Our Sunday School is dedicated to helping children know the love of Jesus and understand the Bible in joyful, age-appropriate ways. Through storytelling, songs, memory verses, and creative activities, children learn foundational truths of faith in a safe, welcoming setting.',
 location: 'Children’s Classrooms, Bethesda Temple',
+gallery: [
+{
+src: '/sunday-school-1.jpg',
+alt: 'Sunday School children in their classroom at Bethesda Temple',
+},
+{
+src: '/sunday-school-2.jpg',
+alt: 'Children participating in a special Sunday School celebration',
+},
+{
+src: '/sunday-school-3.jpg',
+alt: 'Vacation Bible School graduation celebration with Sunday School children',
+},
+{
+src: '/sunday-school-4.jpg',
+alt: 'Pastor with Sunday School children seated together in fellowship',
+},
+],
 highlights: [
 'Age-appropriate Bible lessons, storytelling, and memory verses',
 'Joyful worship songs, crafts, and interactive learning',

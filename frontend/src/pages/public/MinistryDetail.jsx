@@ -146,7 +146,9 @@ export default function MinistryDetail() {
             </h2>
             <ul
               className={`mt-6 grid gap-6 ${
-                ministry.gallery.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'
+                ministry.gallery.length === 2 || ministry.gallery.length === 4
+                  ? 'md:grid-cols-2'
+                  : 'md:grid-cols-3'
               }`}
             >
               {ministry.gallery.map((photo) => (
