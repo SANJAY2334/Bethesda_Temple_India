@@ -54,6 +54,16 @@ summary:
 description:
 'Our Village Outreach Ministry extends the compassion of Christ beyond our church walls into surrounding rural communities. Teams visit nearby villages to share the Gospel, pray with families, distribute essentials, and build lasting relationships of hope and care.',
 location: 'Surrounding Villages around Belagavi',
+gallery: [
+{
+src: '/village-outreach-1.jpg',
+alt: 'Bethesda Temple Village Outreach Ministry gathering with families',
+},
+{
+src: '/village-outreach-2.jpg',
+alt: 'Pastoral visitation and community care during Village Outreach',
+},
+],
 highlights: [
 'Gospel proclamation, personal prayer, and pastoral visitation',
 'Practical family support, food drives, and community care',

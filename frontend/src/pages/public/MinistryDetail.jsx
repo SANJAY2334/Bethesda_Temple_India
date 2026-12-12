@@ -144,7 +144,11 @@ export default function MinistryDetail() {
             >
               Moments from {ministry.title}
             </h2>
-            <ul className="mt-6 grid gap-6 md:grid-cols-3">
+            <ul
+              className={`mt-6 grid gap-6 ${
+                ministry.gallery.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'
+              }`}
+            >
               {ministry.gallery.map((photo) => (
                 <li key={photo.src} className="card overflow-hidden">
                   <div className="aspect-[4/3] overflow-hidden bg-[var(--color-surface-warm)]">
