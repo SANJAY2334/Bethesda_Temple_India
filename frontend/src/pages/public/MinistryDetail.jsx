@@ -1,5 +1,6 @@
+import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, Check, MapPin, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, MapPin, ShieldCheck, X } from 'lucide-react'
 import { CTA } from '@/components/ui/CTA'
 import { PageTransition } from '@/components/common/PageTransition'
 import { SectionHero } from '@/components/ui/SectionHero'
@@ -9,7 +10,19 @@ import { ministries } from '@/utils/content'
 
 export default function MinistryDetail() {
   const { slug } = useParams()
+  const [selectedPhoto, setSelectedPhoto] = useState(null)
   const ministry = ministries.find((item) => item.slug === slug)
+
+  useEffect(() => {
+    if (!selectedPhoto) return
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setSelectedPhoto(null)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [selectedPhoto])
 
   if (!ministry) {
     return <Navigate to="/404" replace />
@@ -153,14 +166,21 @@ export default function MinistryDetail() {
             >
               {ministry.gallery.map((photo) => (
                 <li key={photo.src} className="card overflow-hidden">
-                  <div className="aspect-[4/3] overflow-hidden bg-[var(--color-surface-warm)]">
-                    <img
-                      src={photo.src}
-                      alt={photo.alt}
-                      loading="lazy"
-                      className="h-full w-full object-cover object-top"
-                    />
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedPhoto(photo)}
+                    aria-label={`Expand image: ${photo.alt}`}
+                    className="group block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+                  >
+                    <div className="aspect-[4/3] overflow-hidden bg-[var(--color-surface-warm)]">
+                      <img
+                        src={photo.src}
+                        alt={photo.alt}
+                        loading="lazy"
+                        className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                  </button>
                 </li>
               ))}
             </ul>
@@ -216,6 +236,40 @@ export default function MinistryDetail() {
           to="/volunteer"
         />
       </RevealPage>
+
+      {selectedPhoto && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedPhoto.alt}
+          onClick={() => setSelectedPhoto(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative flex max-h-[90vh] max-w-5xl flex-col items-center"
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedPhoto(null)}
+              aria-label="Close expanded image"
+              className="absolute -top-3 -right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-[var(--color-ink)] shadow-lg transition hover:bg-[var(--color-surface-warm)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <X size={20} aria-hidden="true" />
+            </button>
+            <img
+              src={selectedPhoto.src}
+              alt={selectedPhoto.alt}
+              className="max-h-[82vh] max-w-full rounded-2xl object-contain shadow-2xl"
+            />
+            {selectedPhoto.alt && (
+              <p className="mt-3 text-center text-sm text-white/90">
+                {selectedPhoto.alt}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
     </PageTransition>
   )
 }
