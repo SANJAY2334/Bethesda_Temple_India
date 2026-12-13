@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Copy, HeartHandshake, Shield, CheckCircle2, Loader2, Check } from 'lucide-react'
+import { Copy, HeartHandshake, Shield, CheckCircle2, Loader2, Check, AlertCircle } from 'lucide-react'
 import { PageTransition } from '@/components/common/PageTransition'
 import { SectionHero } from '@/components/ui/SectionHero'
 import { SEO } from '@/components/common/SEO'
@@ -44,18 +44,30 @@ export default function Donations() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    setSubmitting(true)
     setSubmitError('')
     setRecordSuccess(false)
 
+    const donorName = formData.donorName.trim()
+    const donorEmail = formData.donorEmail.trim()
+    const amount = Number(formData.amount)
+    const purpose = formData.purpose.trim()
+    const transactionRef = formData.transactionRef.trim()
+
+    if (!donorName || !donorEmail || !Number.isFinite(amount) || amount < 1 || !purpose || !transactionRef) {
+      setSubmitError('Please fill in all mandatory fields before submitting.')
+      return
+    }
+
+    setSubmitting(true)
+
     try {
       await contentService.donate({
-        donorName: formData.donorName.trim() || 'Anonymous',
-        donorEmail: formData.donorEmail.trim(),
-        amount: Number(formData.amount),
-        purpose: formData.purpose,
+        donorName,
+        donorEmail,
+        amount,
+        purpose,
         paymentMethod: 'upi',
-        transactionRef: formData.transactionRef.trim() || undefined,
+        transactionRef,
       })
       setRecordSuccess(true)
       setFormData({
@@ -188,13 +200,25 @@ export default function Donations() {
               </div>
 
               {/* Giving Acknowledgement Form */}
-              <div className="mt-8 rounded-2xl bg-[var(--color-surface-warm)] p-6 border border-[var(--color-border)]">
-                <h4 className="font-display text-xl font-semibold text-[var(--color-ink)]">
-                  Acknowledge Your Offering
-                </h4>
+              <div className="mt-8 rounded-2xl bg-[var(--color-surface-warm)] p-6 border-2 border-[var(--color-accent)]/40 shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h4 className="font-display text-xl font-semibold text-[var(--color-ink)]">
+                    Acknowledge Your Offering
+                  </h4>
+                  <span className="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-amber-800 border border-amber-300">
+                    Mandatory
+                  </span>
+                </div>
                 <p className="mt-1 text-xs leading-5 text-[var(--color-ink-muted)]">
                   Submit your details after making an offering for church records and acknowledgement.
                 </p>
+
+                <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900">
+                  <AlertCircle size={16} className="mt-0.5 shrink-0 text-amber-600" />
+                  <p>
+                    <span className="font-semibold">All fields are mandatory:</span> Please complete every field marked with <span className="font-semibold text-red-600">*</span> after your UPI payment so we can verify and acknowledge your offering.
+                  </p>
+                </div>
 
                 {recordSuccess ? (
                   <div className="mt-4 flex items-center gap-3 rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-emerald-800 text-sm">
@@ -209,10 +233,11 @@ export default function Donations() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <label className="text-xs font-semibold text-[var(--color-ink)] block mb-1">
-                          Your Name
+                          Your Name <span className="text-red-600">*</span>
                         </label>
                         <input
                           type="text"
+                          required
                           value={formData.donorName}
                           onChange={(e) => setFormData({ ...formData, donorName: e.target.value })}
                           placeholder="Your name or family name"
@@ -221,7 +246,7 @@ export default function Donations() {
                       </div>
                       <div>
                         <label className="text-xs font-semibold text-[var(--color-ink)] block mb-1">
-                          Email Address *
+                          Email Address <span className="text-red-600">*</span>
                         </label>
                         <input
                           type="email"
@@ -237,7 +262,7 @@ export default function Donations() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <label className="text-xs font-semibold text-[var(--color-ink)] block mb-1">
-                          Amount (₹ INR) *
+                          Amount (₹ INR) <span className="text-red-600">*</span>
                         </label>
                         <input
                           type="number"
@@ -251,9 +276,10 @@ export default function Donations() {
                       </div>
                       <div>
                         <label className="text-xs font-semibold text-[var(--color-ink)] block mb-1">
-                          Offering Category *
+                          Offering Category <span className="text-red-600">*</span>
                         </label>
                         <select
+                          required
                           value={formData.purpose}
                           onChange={(e) => setFormData({ ...formData, purpose: e.target.value })}
                           className="w-full rounded-xl border border-[var(--color-border)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--color-accent)]"
@@ -269,10 +295,11 @@ export default function Donations() {
 
                     <div>
                       <label className="text-xs font-semibold text-[var(--color-ink)] block mb-1">
-                        UPI Reference / UTR Number (Optional)
+                        UPI Reference / UTR Number <span className="text-red-600">*</span>
                       </label>
                       <input
                         type="text"
+                        required
                         value={formData.transactionRef}
                         onChange={(e) => setFormData({ ...formData, transactionRef: e.target.value })}
                         placeholder="e.g. 12-digit UPI transaction ID from your app"
