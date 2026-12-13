@@ -126,10 +126,6 @@ src: '/men-women-1.jpg',
 alt: "Bethesda Temple Men's Ministry group portrait",
 },
 {
-src: '/men-women-2.jpg',
-alt: "Women's & Men's Ministry fellowship gathering",
-},
-{
 src: '/men-women-3.jpg',
 alt: 'Church men and women gathered together in fellowship',
 },
